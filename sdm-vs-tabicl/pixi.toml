@@ -1,0 +1,22 @@
+[workspace]
+name = "sdm-vs-tabicl"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-options]
+extra-index-urls = ["https://download.pytorch.org/whl/cpu"]
+index-strategy = "unsafe-best-match"
+
+[pypi-dependencies]
+torch = "==2.9.1+cpu"
+numpy = "*"
+pandas = "*"
+scikit-learn = "*"
+tabicl = { git = "https://github.com/soda-inria/tabicl.git", rev = "f8bfc761d736ab2cd4cc20334454a443bdcf2c07" }
+structured-data-models = { git = "https://github.com/NVIDIA/structured-data-models.git", rev = "9eb03956c861bf1468a3fe209fa6e49259ab7cbc" }
+
+[tasks]
+parity = "python parity.py"
