@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Parity check: `sdm.models.TabICLv2` against `tabicl`</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root { color-scheme: light dark; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --paper: #ffffff; --code: #f6f8fa; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6edf3; --muted: #9198a1; --line: #3d444d; --paper: #0d1117; --code: #151b23; --accent: #4493f8; }
+  }
+  html { background: var(--paper); }
+  body { max-width: 920px; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: var(--ink); background: var(--paper);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); }
+  .journal-nav { padding: 0.5rem 0 0.75rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+  h1, h2, h3 { line-height: 1.25; }
+  table { border-collapse: collapse; display: block; overflow-x: auto; font-variant-numeric: tabular-nums; }
+  th, td { border: 1px solid var(--line); padding: 0.3rem 0.65rem; }
+  th { background: var(--code); }
+  code, pre { font: 0.9em/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); }
+  code { padding: 0.1em 0.3em; border-radius: 4px; }
+  pre { padding: 0.8rem 1rem; overflow-x: auto; border-radius: 6px; }
+  pre code { padding: 0; background: none; }
+  img { max-width: 100%; height: auto; }
+  blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+  math[display="block"] { overflow-x: auto; }
+  </style>
+</head>
+<body>
+<header class="journal-nav"><a href="../index.html">&larr; NVIDIA structured-data-models vs. tabicl</a></header>
+<h1 id="parity-check-sdmmodelstabiclv2-against-tabicl">Parity check:
+<code>sdm.models.TabICLv2</code> against <code>tabicl</code></h1>
+<p>This iteration runs both implementations to test the classification
+made in the <a href="../01-code-comparison/index.html">code
+comparison</a>. It checks which differences leave predictions unchanged
+(group a) and which change them (group b).</p>
+<h2 id="result">Result</h2>
+<ul>
+<li><strong>The network port is exact.</strong> On identical
+preprocessed inputs, the <code>sdm</code> port and <code>tabicl</code>
+agree to <code>float32</code> rounding: logits differ by at most 8.1e-5
+on a scale of 12. The group (a) items that could be tested on CPU are
+confirmed.</li>
+<li><strong>The group (b) items change predictions as predicted, and by
+small amounts.</strong> End-to-end differences between the two default
+pipelines are the same size as the difference between two
+<code>tabicl</code> runs with different seeds.</li>
+<li><strong>One statement in the code comparison was wrong and is
+corrected.</strong> The Yeo-Johnson drift comes from
+<code>float32</code> arithmetic, not from the different optimizer.</li>
+<li><strong>Everything that needs CUDA is still untested</strong>: mixed
+precision, RoPE in half precision, the fused RMSNorm kernel,
+FlashAttention-3, memory-based chunking, pinned-memory cache offload and
+<code>torch.compile</code>. This session has no GPU and cannot reach the
+GPU hosts.</li>
+</ul>
+<h2 id="setup">Setup</h2>
+<table>
+<tbody>
+<tr>
+<td>Command</td>
+<td><code>pixi run parity</code> in <code>sdm-vs-tabicl/</code> (<a
+href="../../parity.py"><code>parity.py</code></a>)</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>4 CPU cores (x86_64), 15 GB RAM, no GPU</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td><code>float32</code>, no autocast, FlashAttention-3 off</td>
+</tr>
+<tr>
+<td>Versions</td>
+<td>Python 3.12.16, torch 2.9.1+cpu, numpy 2.5.5, scipy 1.18.1,
+scikit-learn 1.9.1, pandas 3.1.2</td>
+</tr>
+<tr>
+<td>Code</td>
+<td><code>sdm</code> at <code>9eb0395</code>, <code>tabicl</code> at
+<code>f8bfc76</code></td>
+</tr>
+<tr>
+<td>Run time and memory</td>
+<td>3 min 47 s, 4.1 GB peak</td>
+</tr>
+<tr>
+<td>Raw numbers</td>
+<td><a href="results.json"><code>results.json</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Datasets, each with a 70/30 split (<code>random_state=0</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Rows</th>
+<th>Columns</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>breast_cancer</td>
+<td>569</td>
+<td>30</td>
+<td>2 classes</td>
+</tr>
+<tr>
+<td>digits (first 800 rows)</td>
+<td>800</td>
+<td>64 (59 non-constant)</td>
+<td>10 classes</td>
+</tr>
+<tr>
+<td>synthetic (<code>make_classification</code>)</td>
+<td>1000</td>
+<td>20</td>
+<td>25 classes</td>
+</tr>
+<tr>
+<td>diabetes</td>
+<td>442</td>
+<td>10</td>
+<td>regression</td>
+</tr>
+</tbody>
+</table>
+<p>The first attempt used all 1797 digits rows and 1500 synthetic rows
+and was killed for lack of memory, because the autograd path keeps every
+activation. The sizes above and a single ensemble member on the autograd
+path fixed that.</p>
+<h2 id="1-network-parity-on-identical-inputs">1. Network parity on
+identical inputs</h2>
+<p><code>tabicl</code> preprocessed each dataset into its 8 ensemble
+members (4 with the power transform, 4 without). The same tensors went
+into the <code>tabicl</code> network and into <code>sdm</code>'s
+<code>_TabICLv2</code>. This isolates the network from preprocessing and
+random streams.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Max abs. logit difference</th>
+<th>Mean abs. difference</th>
+<th>Largest logit</th>
+<th>Same predicted class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>breast_cancer</td>
+<td>7.1e-5</td>
+<td>1.0e-5</td>
+<td>12.4</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>digits</td>
+<td>8.1e-5</td>
+<td>4.6e-6</td>
+<td>12.3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>diabetes (999 quantiles)</td>
+<td>9.5e-6</td>
+<td>1.3e-6</td>
+<td>3.6</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>synthetic, 25 classes (logits)</td>
+<td>2.9</td>
+<td>6.5e-3</td>
+<td>12.4</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>synthetic, 25 classes (probabilities, floor removed)</td>
+<td>1.0e-5</td>
+<td>1.8e-7</td>
+<td>0.99</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>What this confirms from the code comparison:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Claim</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1a-1</td>
+<td><code>tabicl</code> runs the 4 reserved CLS columns through column
+attention; <code>sdm</code> does not, with no effect on the output</td>
+<td>Confirmed. A hook on <code>tabicl</code>'s first column block saw
+<code>C+4</code> sequences per table (34 for 30 columns, 63 for 59, 24
+for 20, 14 for 10), and outputs match.</td>
+</tr>
+<tr>
+<td>1a-3</td>
+<td>Query-only last ICL layer</td>
+<td>Confirmed by the matching outputs</td>
+</tr>
+<tr>
+<td>1a-4</td>
+<td>In-place execution without autograd</td>
+<td>Confirmed. The in-place path and the autograd path of
+<code>sdm</code> give bit-identical outputs (difference 0.0 on all four
+datasets).</td>
+</tr>
+<tr>
+<td>1a-5</td>
+<td>Label encoder folded into an embedding</td>
+<td>Confirmed by the matching outputs</td>
+</tr>
+<tr>
+<td>1a-6, 1a-7</td>
+<td>Batched mixed-radix digits and tensor-built class hierarchy</td>
+<td>Confirmed. With 25 classes the probabilities match to 1e-5 once
+<code>tabicl</code>'s floor is subtracted.</td>
+</tr>
+<tr>
+<td>1a-9</td>
+<td>KV cache, including more than 10 classes</td>
+<td>Confirmed within <code>sdm</code>: <code>fit</code> +
+<code>predict</code> equals the one-shot forward pass exactly on three
+datasets and to 2.4e-7 with 25 classes. <code>tabicl</code> cannot cache
+that case, so there is no cross-check.</td>
+</tr>
+<tr>
+<td>1b-6</td>
+<td>Hierarchical classification without the <code>1e-6</code> floor
+changes logits</td>
+<td>Confirmed. Raw logits differ by up to 2.9 for classes with near-zero
+probability. Probabilities differ by about 1e-6 on average, which is the
+floor. No predicted class changed.</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>Architecture identical</td>
+<td>Confirmed. The remapped checkpoints load and reproduce
+<code>tabicl</code>. Parameter counts are 27,551,618 (classifier) and
+28,544,991 (regressor).</td>
+</tr>
+</tbody>
+</table>
+<p>Not tested here: 1a-8 (chunk sizing) and the pinned-memory offload in
+1a-9 only activate on CUDA. 1a-2 and 1a-10 are covered only indirectly
+by the matching outputs.</p>
+<h2 id="2-end-to-end-with-both-default-pipelines">2. End to end with
+both default pipelines</h2>
+<p>Each side ran its own preprocessing and ensemble with 8 estimators.
+The last column gives the difference between two <code>tabicl</code>
+runs with <code>random_state</code> 42 and 7 as a noise reference.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Mean abs. difference <code>sdm</code> vs <code>tabicl</code></th>
+<th>Max</th>
+<th>Mean abs. difference <code>tabicl</code> seed 42 vs 7</th>
+<th>Max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>breast_cancer (probability)</td>
+<td>2.8e-3</td>
+<td>5.6e-2</td>
+<td>3.8e-3</td>
+<td>1.0e-1</td>
+</tr>
+<tr>
+<td>digits (probability)</td>
+<td>8.3e-5</td>
+<td>2.2e-2</td>
+<td>1.6e-4</td>
+<td>2.7e-2</td>
+</tr>
+<tr>
+<td>synthetic, 25 classes (probability)</td>
+<td>6.0e-3</td>
+<td>2.1e-1</td>
+<td>6.1e-3</td>
+<td>2.3e-1</td>
+</tr>
+<tr>
+<td>diabetes (predicted mean, target range 25 to 346)</td>
+<td>1.10</td>
+<td>4.02</td>
+<td>1.14</td>
+<td>3.86</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th><code>tabicl</code></th>
+<th><code>sdm</code> TabICLv2</th>
+<th>Same predicted class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>breast_cancer accuracy</td>
+<td>0.9825</td>
+<td>0.9825</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>digits accuracy</td>
+<td>0.9917</td>
+<td>0.9917</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>synthetic 25-class accuracy</td>
+<td>0.623</td>
+<td>0.643</td>
+<td>90.7%</td>
+</tr>
+<tr>
+<td>diabetes RMSE</td>
+<td>55.48</td>
+<td>55.55</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>This confirms 1b-1 and 1b-2: the pipelines do not reproduce each
+other, and the gap is the size of ordinary ensemble noise. The test sets
+are small (171, 240, 300 and 133 rows), so the accuracy differences are
+not significant.</p>
+<h2 id="3-preprocessing-drift-yeo-johnson">3. Preprocessing drift:
+Yeo-Johnson</h2>
+<p><code>sdm</code>'s <code>PowerTransform</code> and sklearn's
+<code>PowerTransformer</code> were fitted on the same standardized
+breast_cancer training data.</p>
+<table>
+<thead>
+<tr>
+<th><code>sdm</code> input dtype</th>
+<th>Max abs. difference in fitted exponent</th>
+<th>Max abs. difference in output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>float32</code> (default for tables)</td>
+<td>6.8e-4</td>
+<td>1.6e-3</td>
+</tr>
+<tr>
+<td><code>float64</code></td>
+<td>4.1e-8</td>
+<td>1.2e-7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Correction to the code comparison (1b-1).</strong> I
+attributed the drift to the golden-section search replacing SciPy's
+Brent optimizer. In <code>float64</code> the two agree to 4e-8, so the
+optimizer is not the cause. The drift comes from running the TabICLv2
+recipe in <code>float32</code>. The Kumo Tabular recipe casts to
+<code>float64</code> first and would not show it.</p>
+<h2 id="4-fp8-keyvalue-cache">4. FP8 key/value cache</h2>
+<p><code>fit(..., kv_cache_dtype="fp8_per_head")</code> runs on CPU with
+the default attention backend, which dequantizes before attention.
+Compared with the unquantized forward pass of the same model:</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Mean abs. difference</th>
+<th>Max</th>
+<th>Same predicted class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>breast_cancer (probability)</td>
+<td>4.6e-4</td>
+<td>8.0e-3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>digits (probability)</td>
+<td>8.6e-6</td>
+<td>1.7e-3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>synthetic, 25 classes (probability)</td>
+<td>3.5e-4</td>
+<td>1.2e-2</td>
+<td>99.7%</td>
+</tr>
+<tr>
+<td>diabetes (quantiles, target range 25 to 346)</td>
+<td>0.26</td>
+<td>1.63</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>This confirms 1b-5: the FP8 cache is lossy, and the loss is smaller
+than the ensemble noise in section 2. The Triton FP8 attention kernel
+was not tested.</p>
+<h2 id="5-kumo-tabular-small">5. Kumo Tabular small</h2>
+<p>There is no reference implementation to compare against, so only
+internal consistency was checked, with 4 estimators.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th><code>fit</code> + <code>predict</code> vs forward</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>breast_cancer</td>
+<td>0.0</td>
+<td>accuracy 0.9825</td>
+</tr>
+<tr>
+<td>digits</td>
+<td>0.0</td>
+<td>accuracy 0.9917</td>
+</tr>
+<tr>
+<td>synthetic, 25 classes</td>
+<td>0.0</td>
+<td>accuracy 0.650</td>
+</tr>
+<tr>
+<td>diabetes</td>
+<td>0.0</td>
+<td>RMSE 55.56</td>
+</tr>
+</tbody>
+</table>
+<p>The cached path is bit-identical to the forward pass, including the
+ECOC path for 25 classes. Measured parameter counts are 27,458,266 for
+the classifier and 28,466,231 for the regressor, against 27,551,618 and
+28,544,991 for TabICLv2. The scores are close to TabICLv2's on these
+four small test sets, which says nothing about relative accuracy in
+general.</p>
+<h2 id="still-open">Still open</h2>
+<p>These need a CUDA device, which this cloud session cannot reach:</p>
+<ul>
+<li>1b-3 and 1b-4: size of the effect of <code>float16</code> autocast
+and of RoPE in the autocast dtype, against <code>tabicl</code>'s
+<code>float32</code> path on small tables.</li>
+<li>2b-1: the fused RoPE + RMSNorm + cast kernel against the eager
+path.</li>
+<li>1a-8: that memory-based chunking leaves results unchanged.</li>
+<li>Any timing. No speed-up has been measured.</li>
+</ul>
+<p><code>pixi run parity</code> on a GPU host covers the first three
+after changing <code>device="cpu"</code> to <code>"cuda"</code> and
+wrapping the <code>sdm</code> calls in
+<code>torch.amp.autocast("cuda", torch.float16)</code>.</p>
+</body>
+</html>

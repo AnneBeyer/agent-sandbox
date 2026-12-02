@@ -223,6 +223,10 @@ predictions.</li>
 (2026-12-02), <code>tabicl</code> at
 <code>[</code>f8bfc76<code>](https://github.com/soda-inria/tabicl/tree/f8bfc761d736ab2cd4cc20334454a443bdcf2c07)</code>
 (2026-11-26). All links are permalinks to these commits.</li>
+<li><strong>Update:</strong> the <a
+href="../02-parity-check/index.html">parity check</a> has since run both
+implementations on CPU. It confirms the items it could test and corrects
+1b item 1 below.</li>
 <li><strong>This is a static code reading. Neither model was
 run.</strong> The (a)/(b) classification is my reading of the code, not
 a measured result. "Unchanged" in (a) means the same mathematics;
@@ -274,9 +278,10 @@ hierarchical classification without the <code>1e-6</code> floor</td>
 </table>
 <p>The port keeps the TabICLv2 network exactly, so section 1 has an
 empty (c) group for the network itself. Kumo Tabular small keeps the
-three-stage layout and nearly the same size (27.46M parameters against
-27.55M to 28.54M), but changes the cell embedding, normalization,
-attention scaling, block order and many-class handling.</p>
+three-stage layout and nearly the same size (27.46M and 28.47M
+parameters for classifier and regressor, against 27.55M and 28.54M), but
+changes the cell embedding, normalization, attention scaling, block
+order and many-class handling.</p>
 <h2 id="1-tabiclv2-port-sdmmodelstabiclv2">1. TabICLv2 port
 (<code>sdm/models/tabiclv2</code>)</h2>
 <p>Module mapping, as encoded in the checkpoint remapping <a
@@ -563,7 +568,9 @@ imputation, constant-column removal, standardize
 (<code>eps=1e-6</code>), clip to ±100, identity or Yeo-Johnson, log-clip
 at 4 sigma. The Yeo-Johnson exponent comes from a vectorized
 golden-section search with 44 fixed steps instead of SciPy's Brent
-optimizer. Tables default to <code>float32</code>.</td>
+optimizer. Tables default to <code>float32</code>. Measured: the drift
+comes from <code>float32</code>; in <code>float64</code> the two
+optimizers agree to 4e-8.</td>
 <td>Small numerical differences per feature</td>
 <td><a
 href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/recipe.py#L7-L46"><code>tabiclv2/recipe.py:7-46</code></a>,

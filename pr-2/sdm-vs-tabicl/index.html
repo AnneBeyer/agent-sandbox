@@ -197,8 +197,8 @@ structured-data-models vs. tabicl</h1>
 href="https://github.com/NVIDIA/structured-data-models">NVIDIA/structured-data-models</a>
 differ from the reference TabICLv2 implementation in <a
 href="https://github.com/soda-inria/tabicl">soda-inria/tabicl</a>.</p>
-<p>This is a reading of the source code. No model was run, so the
-experiment has no <code>pixi.toml</code>.</p>
+<p>The first iteration is a reading of the source code. The second runs
+both implementations on CPU (<code>pixi run parity</code>).</p>
 <table>
 <thead>
 <tr>
@@ -214,6 +214,14 @@ experiment has no <code>pixi.toml</code>.</p>
 <td>TabICLv2 port and Kumo Tabular small against <code>tabicl</code>:
 performance-only changes, changes that can alter predictions, and
 architectural changes, with code references.</td>
+</tr>
+<tr>
+<td><a href="02-parity-check/index.html">02 Parity check</a></td>
+<td>2026-12-02</td>
+<td>Both implementations run on CPU in <code>float32</code>. The
+TabICLv2 port matches <code>tabicl</code> to rounding on identical
+inputs; end-to-end differences equal ensemble noise. GPU-only items
+remain untested.</td>
 </tr>
 </tbody>
 </table>

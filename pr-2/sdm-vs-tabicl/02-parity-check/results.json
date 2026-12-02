@@ -1,0 +1,449 @@
+{
+  "network_parity": {
+    "breast_cancer (2 classes, 30 cols)": [
+      {
+        "norm": "power",
+        "members": 4,
+        "sdm_nograd_vs_tabicl": {
+          "max_abs_diff": 4.8160552978515625e-05,
+          "mean_abs_diff": 6.865818946682222e-06,
+          "ref_abs_max": 12.32640266418457
+        },
+        "sdm_grad_vs_tabicl": {
+          "max_abs_diff": 3.337860107421875e-05,
+          "mean_abs_diff": 6.67711447554025e-06,
+          "ref_abs_max": 12.149450302124023
+        },
+        "sdm_nograd_vs_sdm_grad": {
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "ref_abs_max": 12.149453163146973
+        },
+        "prob_sdm_vs_tabicl": {
+          "max_abs_diff": 8.404254913330078e-06,
+          "mean_abs_diff": 3.110478486864291e-07,
+          "ref_abs_max": 0.9999969005584717
+        },
+        "argmax_agreement": 1.0
+      },
+      {
+        "norm": "none",
+        "members": 4,
+        "sdm_nograd_vs_tabicl": {
+          "max_abs_diff": 7.05718994140625e-05,
+          "mean_abs_diff": 1.0307507905346609e-05,
+          "ref_abs_max": 12.366280555725098
+        },
+        "sdm_grad_vs_tabicl": {
+          "max_abs_diff": 6.198883056640625e-05,
+          "mean_abs_diff": 9.37309181481077e-06,
+          "ref_abs_max": 12.366280555725098
+        },
+        "sdm_nograd_vs_sdm_grad": {
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "ref_abs_max": 12.366290092468262
+        },
+        "prob_sdm_vs_tabicl": {
+          "max_abs_diff": 9.298324584960938e-06,
+          "mean_abs_diff": 3.397525677040084e-07,
+          "ref_abs_max": 0.9999971389770508
+        },
+        "argmax_agreement": 1.0
+      }
+    ],
+    "digits (10 classes, 64 cols)": [
+      {
+        "norm": "power",
+        "members": 4,
+        "sdm_nograd_vs_tabicl": {
+          "max_abs_diff": 8.058547973632812e-05,
+          "mean_abs_diff": 4.555370348195235e-06,
+          "ref_abs_max": 12.238768577575684
+        },
+        "sdm_grad_vs_tabicl": {
+          "max_abs_diff": 5.6743621826171875e-05,
+          "mean_abs_diff": 4.249659056464831e-06,
+          "ref_abs_max": 11.909313201904297
+        },
+        "sdm_nograd_vs_sdm_grad": {
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "ref_abs_max": 11.90931510925293
+        },
+        "prob_sdm_vs_tabicl": {
+          "max_abs_diff": 5.513429641723633e-06,
+          "mean_abs_diff": 8.421571126108566e-09,
+          "ref_abs_max": 0.9999996423721313
+        },
+        "argmax_agreement": 1.0
+      },
+      {
+        "norm": "none",
+        "members": 4,
+        "sdm_nograd_vs_tabicl": {
+          "max_abs_diff": 6.288290023803711e-05,
+          "mean_abs_diff": 4.600556761336823e-06,
+          "ref_abs_max": 12.278817176818848
+        },
+        "sdm_grad_vs_tabicl": {
+          "max_abs_diff": 6.288290023803711e-05,
+          "mean_abs_diff": 4.606742101411025e-06,
+          "ref_abs_max": 12.038684844970703
+        },
+        "sdm_nograd_vs_sdm_grad": {
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "ref_abs_max": 12.03868293762207
+        },
+        "prob_sdm_vs_tabicl": {
+          "max_abs_diff": 4.589557647705078e-06,
+          "mean_abs_diff": 4.797830070498119e-09,
+          "ref_abs_max": 0.9999996423721313
+        },
+        "argmax_agreement": 1.0
+      }
+    ],
+    "synthetic (25 classes, 20 cols)": [
+      {
+        "norm": "power",
+        "members": 4,
+        "sdm_nograd_vs_tabicl": {
+          "max_abs_diff": 2.869976043701172,
+          "mean_abs_diff": 0.006459371153498069,
+          "ref_abs_max": 12.396074295043945
+        },
+        "sdm_grad_vs_tabicl": {
+          "max_abs_diff": 1.1815376281738281,
+          "mean_abs_diff": 0.006672879031300545,
+          "ref_abs_max": 12.151881217956543
+        },
+        "sdm_nograd_vs_sdm_grad": {
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "ref_abs_max": 13.333418846130371
+        },
+        "prob_sdm_vs_tabicl": {
+          "max_abs_diff": 2.4139881134033203e-05,
+          "mean_abs_diff": 1.490562543698104e-06,
+          "ref_abs_max": 0.9942867159843445
+        },
+        "argmax_agreement": 1.0,
+        "hier_prob_after_removing_floor": {
+          "max_abs_diff": 9.953975677490234e-06,
+          "mean_abs_diff": 1.815295227901951e-07,
+          "ref_abs_max": 0.9943106770515442
+        },
+        "hier_prob_raw_exp": {
+          "max_abs_diff": 1.0967254638671875e-05,
+          "mean_abs_diff": 1.0501533250578158e-06,
+          "ref_abs_max": 0.9943116903305054
+        }
+      },
+      {
+        "norm": "none",
+        "members": 4,
+        "sdm_nograd_vs_tabicl": {
+          "max_abs_diff": 2.9299468994140625,
+          "mean_abs_diff": 0.0064702907811229424,
+          "ref_abs_max": 12.398567199707031
+        },
+        "sdm_grad_vs_tabicl": {
+          "max_abs_diff": 1.0521936416625977,
+          "mean_abs_diff": 0.006524592124670744,
+          "ref_abs_max": 12.099154472351074
+        },
+        "sdm_nograd_vs_sdm_grad": {
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "ref_abs_max": 13.151348114013672
+        },
+        "prob_sdm_vs_tabicl": {
+          "max_abs_diff": 2.4080276489257812e-05,
+          "mean_abs_diff": 1.488332594391295e-06,
+          "ref_abs_max": 0.9947525262832642
+        },
+        "argmax_agreement": 1.0,
+        "hier_prob_after_removing_floor": {
+          "max_abs_diff": 1.0132789611816406e-05,
+          "mean_abs_diff": 1.805931485923414e-07,
+          "ref_abs_max": 0.99477618932724
+        },
+        "hier_prob_raw_exp": {
+          "max_abs_diff": 1.1146068572998047e-05,
+          "mean_abs_diff": 1.0473056241266932e-06,
+          "ref_abs_max": 0.9947772026062012
+        }
+      }
+    ],
+    "diabetes (regression, 10 cols)": [
+      {
+        "norm": "power",
+        "members": 4,
+        "sdm_nograd_vs_tabicl": {
+          "max_abs_diff": 9.506940841674805e-06,
+          "mean_abs_diff": 1.2578769272400414e-06,
+          "ref_abs_max": 3.592494487762451
+        },
+        "sdm_grad_vs_tabicl": {
+          "max_abs_diff": 9.506940841674805e-06,
+          "mean_abs_diff": 1.8488535219869972e-06,
+          "ref_abs_max": 3.4477956295013428
+        },
+        "sdm_nograd_vs_sdm_grad": {
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "ref_abs_max": 3.4477975368499756
+        }
+      },
+      {
+        "norm": "none",
+        "members": 4,
+        "sdm_nograd_vs_tabicl": {
+          "max_abs_diff": 9.298324584960938e-06,
+          "mean_abs_diff": 1.1476837998644956e-06,
+          "ref_abs_max": 3.5442066192626953
+        },
+        "sdm_grad_vs_tabicl": {
+          "max_abs_diff": 9.298324584960938e-06,
+          "mean_abs_diff": 1.6470719601283028e-06,
+          "ref_abs_max": 3.426987886428833
+        },
+        "sdm_nograd_vs_sdm_grad": {
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "ref_abs_max": 3.4269864559173584
+        }
+      }
+    ]
+  },
+  "cls_columns": {
+    "breast_cancer (2 classes, 30 cols)": {
+      "real_columns_after_filter": 30,
+      "column_sequences_in_first_block_per_table": 34,
+      "first_block_output_shape": [
+        4,
+        34,
+        128,
+        128
+      ]
+    },
+    "digits (10 classes, 64 cols)": {
+      "real_columns_after_filter": 59,
+      "column_sequences_in_first_block_per_table": 63,
+      "first_block_output_shape": [
+        4,
+        63,
+        128,
+        128
+      ]
+    },
+    "synthetic (25 classes, 20 cols)": {
+      "real_columns_after_filter": 20,
+      "column_sequences_in_first_block_per_table": 24,
+      "first_block_output_shape": [
+        4,
+        24,
+        128,
+        128
+      ]
+    },
+    "diabetes (regression, 10 cols)": {
+      "real_columns_after_filter": 10,
+      "column_sequences_in_first_block_per_table": 14,
+      "first_block_output_shape": [
+        4,
+        14,
+        128,
+        128
+      ]
+    }
+  },
+  "sdm_cache": {
+    "breast_cancer (2 classes, 30 cols)": {
+      "predict_vs_forward": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "ref_abs_max": 0.9999953508377075
+      },
+      "fp8_cache_vs_forward": {
+        "max_abs_diff": 0.00795552134513855,
+        "mean_abs_diff": 0.0004557010427372368,
+        "ref_abs_max": 0.9999953508377075
+      },
+      "fp8_argmax_agreement": 1.0,
+      "end_to_end_prob": {
+        "max_abs_diff": 0.056308209896087646,
+        "mean_abs_diff": 0.0028068941454961137,
+        "ref_abs_max": 0.9999948740005493
+      },
+      "end_to_end_argmax_agreement": 1.0,
+      "accuracy_tabicl": 0.9824561403508771,
+      "accuracy_sdm": 0.9824561403508771,
+      "tabicl_seed42_vs_seed7_prob": {
+        "max_abs_diff": 0.10287719964981079,
+        "mean_abs_diff": 0.0038255224599150852,
+        "ref_abs_max": 0.9999948740005493
+      }
+    },
+    "digits (10 classes, 64 cols)": {
+      "predict_vs_forward": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "ref_abs_max": 0.9999995231628418
+      },
+      "fp8_cache_vs_forward": {
+        "max_abs_diff": 0.0017173290252685547,
+        "mean_abs_diff": 8.590301369942877e-06,
+        "ref_abs_max": 0.9999995231628418
+      },
+      "fp8_argmax_agreement": 1.0,
+      "end_to_end_prob": {
+        "max_abs_diff": 0.021462082862854004,
+        "mean_abs_diff": 8.284132815866782e-05,
+        "ref_abs_max": 0.9999995827674866
+      },
+      "end_to_end_argmax_agreement": 1.0,
+      "accuracy_tabicl": 0.9916666666666667,
+      "accuracy_sdm": 0.9916666666666667,
+      "tabicl_seed42_vs_seed7_prob": {
+        "max_abs_diff": 0.026735424995422363,
+        "mean_abs_diff": 0.00015556133302192465,
+        "ref_abs_max": 0.9999995827674866
+      }
+    },
+    "synthetic (25 classes, 20 cols)": {
+      "predict_vs_forward": {
+        "max_abs_diff": 2.384185791015625e-07,
+        "mean_abs_diff": 1.7714332595157126e-09,
+        "ref_abs_max": 0.9911866784095764
+      },
+      "fp8_cache_vs_forward": {
+        "max_abs_diff": 0.012420117855072021,
+        "mean_abs_diff": 0.0003459712787740917,
+        "ref_abs_max": 0.9911866784095764
+      },
+      "fp8_argmax_agreement": 0.996666669845581,
+      "end_to_end_prob": {
+        "max_abs_diff": 0.20665118098258972,
+        "mean_abs_diff": 0.005957882927634277,
+        "ref_abs_max": 0.9920971393585205
+      },
+      "end_to_end_argmax_agreement": 0.9066666666666666,
+      "accuracy_tabicl": 0.6233333333333333,
+      "accuracy_sdm": 0.6433333333333333,
+      "tabicl_seed42_vs_seed7_prob": {
+        "max_abs_diff": 0.2256317138671875,
+        "mean_abs_diff": 0.006079650811896591,
+        "ref_abs_max": 0.9920971393585205
+      }
+    },
+    "diabetes (regression, 10 cols)": {
+      "predict_vs_forward": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "ref_abs_max": 427.56756591796875
+      },
+      "fp8_cache_vs_forward": {
+        "max_abs_diff": 1.631744384765625,
+        "mean_abs_diff": 0.2546261970279826,
+        "ref_abs_max": 427.56756591796875
+      },
+      "end_to_end_mean": {
+        "max_abs_diff": 4.024200439453125,
+        "mean_abs_diff": 1.1025688917117011,
+        "ref_abs_max": 279.9823303222656
+      },
+      "rmse_tabicl": 55.48135035108373,
+      "rmse_sdm": 55.551579820615395,
+      "tabicl_seed42_vs_seed7_mean": {
+        "max_abs_diff": 3.8559494018554688,
+        "mean_abs_diff": 1.1445448739188058,
+        "ref_abs_max": 279.9823303222656
+      }
+    }
+  },
+  "power_transform": {
+    "torch.float32": {
+      "output": {
+        "max_abs_diff": 0.001555338893692415,
+        "mean_abs_diff": 5.080508286911266e-05,
+        "ref_abs_max": 4.040115336293045
+      },
+      "lambda": {
+        "max_abs_diff": 0.0006813655922270345,
+        "mean_abs_diff": 0.00019856803886745452,
+        "ref_abs_max": 1.1958319066973573
+      }
+    },
+    "torch.float64": {
+      "output": {
+        "max_abs_diff": 1.2087477285760428e-07,
+        "mean_abs_diff": 3.557231625721358e-09,
+        "ref_abs_max": 4.040115336293045
+      },
+      "lambda": {
+        "max_abs_diff": 4.1052964361298905e-08,
+        "mean_abs_diff": 1.2798076846291113e-08,
+        "ref_abs_max": 1.1958319066973573
+      }
+    }
+  },
+  "kumo_small": {
+    "breast_cancer (2 classes, 30 cols)": {
+      "predict_vs_forward": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "ref_abs_max": 0.9999889135360718
+      },
+      "accuracy": 0.9824561403508771
+    },
+    "digits (10 classes, 64 cols)": {
+      "predict_vs_forward": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "ref_abs_max": 0.9999979734420776
+      },
+      "accuracy": 0.9916666666666667
+    },
+    "synthetic (25 classes, 20 cols)": {
+      "predict_vs_forward": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "ref_abs_max": 0.990983247756958
+      },
+      "accuracy": 0.65
+    },
+    "diabetes (regression, 10 cols)": {
+      "predict_vs_forward": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "ref_abs_max": 421.31866455078125
+      },
+      "rmse": 55.555163149912154
+    },
+    "parameters": {
+      "classification": 27458266,
+      "regression": 28466231
+    }
+  },
+  "tabiclv2_parameters": {
+    "clf": 27551618,
+    "reg": 28544991
+  },
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "device": "cpu",
+    "cpu": "x86_64",
+    "cores": 4,
+    "torch_threads": 4,
+    "sdm_commit": "9eb03956c861bf1468a3fe209fa6e49259ab7cbc",
+    "tabicl_commit": "f8bfc761d736ab2cd4cc20334454a443bdcf2c07",
+    "command": "pixi run parity"
+  }
+}
