@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>NVIDIA `structured-data-models` vs. `soda-inria/tabicl`: code
+comparison</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root { color-scheme: light dark; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --paper: #ffffff; --code: #f6f8fa; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6edf3; --muted: #9198a1; --line: #3d444d; --paper: #0d1117; --code: #151b23; --accent: #4493f8; }
+  }
+  html { background: var(--paper); }
+  body { max-width: 920px; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: var(--ink); background: var(--paper);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); }
+  .journal-nav { padding: 0.5rem 0 0.75rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+  h1, h2, h3 { line-height: 1.25; }
+  table { border-collapse: collapse; display: block; overflow-x: auto; font-variant-numeric: tabular-nums; }
+  th, td { border: 1px solid var(--line); padding: 0.3rem 0.65rem; }
+  th { background: var(--code); }
+  code, pre { font: 0.9em/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); }
+  code { padding: 0.1em 0.3em; border-radius: 4px; }
+  pre { padding: 0.8rem 1rem; overflow-x: auto; border-radius: 6px; }
+  pre code { padding: 0; background: none; }
+  img { max-width: 100%; height: auto; }
+  blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+  math[display="block"] { overflow-x: auto; }
+  </style>
+</head>
+<body>
+<header class="journal-nav"><a href="../index.html">&larr; NVIDIA structured-data-models vs. tabicl</a></header>
+<h1
+id="nvidia-structured-data-models-vs-soda-inriatabicl-code-comparison">NVIDIA
+<code>structured-data-models</code> vs. <code>soda-inria/tabicl</code>:
+code comparison</h1>
+<p>This report compares two model implementations in <a
+href="https://github.com/NVIDIA/structured-data-models">NVIDIA/structured-data-models</a>
+(<code>sdm</code>) against the reference TabICLv2 implementation in <a
+href="https://github.com/soda-inria/tabicl">soda-inria/tabicl</a>
+(<code>tabicl</code>):</p>
+<ol type="1">
+<li><code>sdm.models.TabICLv2</code>, NVIDIA's port of TabICLv2 that
+loads the original checkpoints.</li>
+<li><code>sdm.models.KumoTabular(size="small")</code>, NVIDIA's own
+model, which is derived from the TabICLv2 design.</li>
+</ol>
+<p>Each section sorts the differences into three groups:</p>
+<ul>
+<li><strong>(a)</strong> performance changes that leave predictions
+unchanged,</li>
+<li><strong>(b)</strong> performance or implementation changes that can
+change predictions,</li>
+<li><strong>(c)</strong> architectural changes that do change
+predictions.</li>
+</ul>
+<h2 id="method-and-limits">Method and limits</h2>
+<ul>
+<li>Commits read: <code>sdm</code> at
+<code>[</code>9eb0395<code>](https://github.com/NVIDIA/structured-data-models/tree/9eb03956c861bf1468a3fe209fa6e49259ab7cbc)</code>
+(2026-12-02), <code>tabicl</code> at
+<code>[</code>f8bfc76<code>](https://github.com/soda-inria/tabicl/tree/f8bfc761d736ab2cd4cc20334454a443bdcf2c07)</code>
+(2026-11-26). All links are permalinks to these commits.</li>
+<li><strong>This is a static code reading. Neither model was
+run.</strong> The (a)/(b) classification is my reading of the code, not
+a measured result. "Unchanged" in (a) means the same mathematics;
+bit-identical outputs are not guaranteed, because chunk sizes, in-place
+writes and kernel choice change floating-point rounding. The
+<code>sdm</code> repository has no test that compares its TabICLv2 port
+against <code>tabicl</code> outputs, so parity is unverified there
+too.</li>
+<li>No speed-up was measured. Where a saving is quantified, it is
+derived from tensor shapes.</li>
+<li>The preprocessing code (<code>sdm.processing</code>) was only read
+where a model recipe uses it.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TabICLv2 port</th>
+<th>Kumo Tabular small</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weights</td>
+<td>Original <code>jingang/TabICL</code> checkpoints, remapped</td>
+<td>Own checkpoints (<code>nvidia/Kumo-Tabular</code>)</td>
+</tr>
+<tr>
+<td>Network architecture vs. <code>tabicl</code></td>
+<td>Identical</td>
+<td>Changed in about ten places</td>
+</tr>
+<tr>
+<td>Largest safe speed-ups</td>
+<td>Reserved CLS columns no longer run through column attention; last
+ICL layer runs on query rows only; in-place buffers; GPU
+preprocessing</td>
+<td>Same infrastructure, plus fused RoPE+RMSNorm+cast kernel and
+<code>torch.compile</code> support</td>
+</tr>
+<tr>
+<td>Largest sources of prediction drift</td>
+<td>GPU preprocessing and different random streams; AMP policy;
+hierarchical classification without the <code>1e-6</code> floor</td>
+<td>Not comparable: different model</td>
+</tr>
+</tbody>
+</table>
+<p>The port keeps the TabICLv2 network exactly, so section 1 has an
+empty (c) group for the network itself. Kumo Tabular small keeps the
+three-stage layout and nearly the same size (27.46M parameters against
+27.55M to 28.54M), but changes the cell embedding, normalization,
+attention scaling, block order and many-class handling.</p>
+<h2 id="1-tabiclv2-port-sdmmodelstabiclv2">1. TabICLv2 port
+(<code>sdm/models/tabiclv2</code>)</h2>
+<p>Module mapping, as encoded in the checkpoint remapping <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/ckpt.py#L41-L134"><code>tabiclv2/ckpt.py:41-134</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th><code>tabicl</code></th>
+<th><code>sdm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ColEmbedding</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L208"><code>embedding.py:208</code></a>
+and <code>RowInteraction</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/interaction.py#L248"><code>interaction.py:248</code></a></td>
+<td><code>RowEmbedding</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L22-L228"><code>tabiclv2/row_embedding.py:22-228</code></a></td>
+</tr>
+<tr>
+<td><code>ICLearning</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L241"><code>learning.py:241</code></a></td>
+<td><code>ICLBlock</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/icl.py#L22-L139"><code>tabiclv2/icl.py:22-139</code></a></td>
+</tr>
+<tr>
+<td><code>MultiheadAttentionBlock</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L289"><code>layers.py:289</code></a></td>
+<td><code>TabICLv2TransformerBlock</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/block.py#L17-L67"><code>tabiclv2/block.py:17-67</code></a>
+on top of <code>sdm.nn.TransformerBlock</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention.py#L495-L910"><code>attention.py:495-910</code></a></td>
+</tr>
+<tr>
+<td><code>InducedSelfAttentionBlock</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L528"><code>layers.py:528</code></a></td>
+<td><code>InducedTransformerBlock</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/set_transformer.py#L18-L170"><code>set_transformer.py:18-170</code></a></td>
+</tr>
+<tr>
+<td><code>QASSMaxMLP</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/ssmax.py#L120"><code>ssmax.py:120</code></a></td>
+<td><code>QASSMax</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/scaling.py#L53-L130"><code>scaling.py:53-130</code></a></td>
+</tr>
+<tr>
+<td><code>InferenceManager</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L598"><code>inference.py:598</code></a></td>
+<td>Chunking inside <code>TransformerBlock.forward</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention.py#L683-L824"><code>attention.py:683-824</code></a></td>
+</tr>
+<tr>
+<td><code>EnsembleGenerator</code> and sklearn pipeline <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/preprocessing.py#L918"><code>preprocessing.py:918</code></a></td>
+<td><code>Recipe</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/recipe.py#L7-L46"><code>tabiclv2/recipe.py:7-46</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="1a-performance-only-predictions-unchanged">1a. Performance only,
+predictions unchanged</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Change</th>
+<th><code>sdm</code></th>
+<th><code>tabicl</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Reserved CLS columns skip column attention.</strong>
+<code>tabicl</code> pads four dummy columns filled with
+<code>-100</code> before the column stage, so that the row stage can
+overwrite them with CLS tokens. In the target-aware v2 model the label
+embedding is added to the training rows of those columns, so they no
+longer match the skip value and run through all three set-attention
+blocks. <code>sdm</code> embeds only the real columns into slots
+<code>K:</code> of a <code>[R, K+C, D]</code> buffer and writes the
+readout tokens into slots <code>:K</code> afterwards. The saving is 4 of
+<code>C+4</code> column sequences, about 29% of the column stage at 10
+columns and 4% at 100. Columns are independent in this stage, so other
+columns are unaffected.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L131-L153"><code>tabiclv2/row_embedding.py:131-153</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L205-L213"><code>tabiclv2/row_embedding.py:205-213</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L469"><code>embedding.py:469</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L389"><code>embedding.py:389</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L673-L682"><code>layers.py:673-682</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/interaction.py#L248"><code>interaction.py:248</code></a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>No skip-value bookkeeping.</strong>
+<code>SkippableLinear</code> and the ISAB compare the full activation
+tensor against <code>-100</code> on every call and branch on
+<code>.any()</code>, which forces a GPU sync. <code>sdm</code> has no
+skip value.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/linear.py#L12-L46"><code>linear.py:12-46</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L133-L135"><code>layers.py:133-135</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L673-L682"><code>layers.py:673-682</code></a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Last ICL layer runs on query rows only.</strong>
+<code>tabicl</code> updates training and test rows in all 12 ICL blocks
+and slices off the training rows after the decoder. <code>sdm</code>
+passes only <code>x[R_train:]</code> as queries to the last block.
+<code>tabicl</code> already does the equivalent for the last row block
+(CLS tokens only), and <code>sdm</code> keeps that.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/icl.py#L114-L131"><code>tabiclv2/icl.py:114-131</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L274"><code>learning.py:274</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L329"><code>learning.py:329</code></a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>In-place execution without autograd.</strong> One
+preallocated buffer holds the cell embeddings and readout tokens; the
+input projection, every block's residual additions and the block outputs
+write into it through <code>out=</code>. This removes the
+<code>torch.cat</code> with the CLS tokens and one full-size temporary
+per block.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L131-L153"><code>tabiclv2/row_embedding.py:131-153</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention.py#L872-L881"><code>attention.py:872-881</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/linear.py#L12-L46"><code>linear.py:12-46</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L471-L472"><code>layers.py:471-472</code></a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Label encoder as an embedding lookup.</strong>
+<code>OneHotAndLinear</code> builds a one-hot matrix and multiplies it.
+The port folds weight and bias into an <code>Embedding</code> table when
+the checkpoint is loaded.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/ckpt.py#L48-L56"><code>tabiclv2/ckpt.py:48-56</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L55-L89"><code>layers.py:55-89</code></a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Mixed-radix digits batched.</strong> For more than 10
+classes, <code>tabicl</code> runs the column transformer once per digit
+in a Python loop. <code>sdm</code> stacks the digits as a leading batch
+dimension and averages afterwards. Peak memory grows by the number of
+digits.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L120-L153"><code>tabiclv2/row_embedding.py:120-153</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L198-L202"><code>tabiclv2/row_embedding.py:198-202</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L406-L411"><code>embedding.py:406-411</code></a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Hierarchical classification tree built with tensor
+operations.</strong> <code>tabicl</code> maps every label through a
+Python dict (<code>node.class_mapping[c.item()] for c in y</code>) and
+can move node data to the CPU. <code>sdm</code> uses
+<code>unique(return_inverse=True)</code> and boolean masks on the
+device, and skips the forward pass for nodes with a single class. The
+class grouping rule gives the same balanced partition.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/icl.py#L230-L304"><code>tabiclv2/icl.py:230-304</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/icl.py#L393-L421"><code>tabiclv2/icl.py:393-421</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L168-L215"><code>learning.py:168-215</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L118-L166"><code>learning.py:118-166</code></a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Analytic chunk sizing.</strong> <code>tabicl</code>
+estimates peak memory with fitted coefficients, picks a batch size, and
+retries with smaller batches on out-of-memory errors. <code>sdm</code>
+computes a per-example byte bound
+(<code>8 * length * element_size * channels</code>, 10 for 16-bit) and
+limits each chunk to 5% of device memory
+(<code>SDM_CHUNK_MEMORY_FRACTION</code>). There is no retry path. Chunks
+split independent batch elements, so results are the same.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/block.py#L58-L67"><code>tabiclv2/block.py:58-67</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention.py#L894-L910"><code>attention.py:894-910</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/_memory.py#L48-L58"><code>_memory.py:48-58</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L46"><code>inference.py:46</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L1424"><code>inference.py:1424</code></a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>KV cache covers more cases and is offloaded
+asynchronously.</strong> <code>tabicl</code> refuses KV caching for more
+than 10 classes. <code>sdm</code> caches the batched mixed-radix column
+blocks and one KV set per tree node. With several estimators on a
+discrete GPU, each estimator's cache is copied to pinned CPU memory
+after fit and prefetched on a separate CUDA stream during predict.
+<code>tabicl</code> has disk offload and a <code>"repr"</code> cache
+mode that <code>sdm</code> lacks.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/icl.py#L306-L357"><code>tabiclv2/icl.py:306-357</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/base/icl.py#L320-L391"><code>base/icl.py:320-391</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/base/model.py#L46-L58"><code>base/model.py:46-58</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L853"><code>embedding.py:853</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L804"><code>learning.py:804</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L293"><code>inference.py:293</code></a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Attention shortcuts.</strong> A single key skips attention
+and returns the value. Batches above 65,535 are split inside a custom
+operator so that <code>torch.compile</code> does not retrace. Empty
+inputs return early.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention.py#L155-L185"><code>attention.py:155-185</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/_kernels/sdpa.py#L14-L71"><code>sdpa.py:14-71</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/attention.py#L49-L130"><code>attention.py:49-130</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Two places where the port does slightly more work than
+<code>tabicl</code>:</p>
+<ul>
+<li>When queries and keys are the same tensor (row blocks) or the keys
+are a slice of the queries (ICL blocks), <code>tabicl</code> normalizes
+once and reuses the result <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L450-L454"><code>layers.py:450-454</code></a>.
+<code>sdm</code> applies the layer norm separately to the query and the
+key/value input <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention.py#L844-L861"><code>attention.py:844-861</code></a>.</li>
+<li>The default ensemble loop runs one estimator per forward pass
+(<code>estimator_batch_size=1</code>) <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/base/icl.py#L638-L651"><code>base/icl.py:638-651</code></a>,
+where <code>tabicl</code> batches 8 <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/classifier.py#L292"><code>classifier.py:292</code></a>.</li>
+</ul>
+<h3
+id="1b-performance-or-implementation-changes-that-can-change-predictions">1b.
+Performance or implementation changes that can change predictions</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Change</th>
+<th>Expected size of effect</th>
+<th><code>sdm</code></th>
+<th><code>tabicl</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Preprocessing on the GPU in torch.</strong>
+<code>tabicl</code> runs sklearn and SciPy on NumPy arrays.
+<code>sdm</code> reimplements the same steps as tensor processors: mean
+imputation, constant-column removal, standardize
+(<code>eps=1e-6</code>), clip to ±100, identity or Yeo-Johnson, log-clip
+at 4 sigma. The Yeo-Johnson exponent comes from a vectorized
+golden-section search with 44 fixed steps instead of SciPy's Brent
+optimizer. Tables default to <code>float32</code>.</td>
+<td>Small numerical differences per feature</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/recipe.py#L7-L46"><code>tabiclv2/recipe.py:7-46</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/processing/numerical/power.py#L161-L236"><code>power.py:161-236</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/preprocessing.py#L646"><code>preprocessing.py:646</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/preprocessing.py#L274"><code>preprocessing.py:274</code></a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Different random streams for the ensemble.</strong> Column
+permutations (Latin square), class shifts and the identity/power
+assignment come from a torch generator, not NumPy with
+<code>random_state=42</code>. Ensemble members therefore see different
+views.</td>
+<td>Within ensemble noise, but not reproducible against
+<code>tabicl</code></td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/recipe.py#L22-L36"><code>tabiclv2/recipe.py:22-36</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/preprocessing.py#L784"><code>preprocessing.py:784</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/classifier.py#L510"><code>classifier.py:510</code></a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Precision policy.</strong> <code>tabicl</code> chooses for
+the user: AMP off for small data (under 1024 rows and under 60
+features), AMP on above that, FlashAttention-3 from 10,240 rows, and FA3
+casts to <code>float16</code> even without AMP. <code>sdm</code> runs in
+whatever autocast context the caller sets and always uses PyTorch SDPA
+for this model. Its examples and benchmarks use <code>float16</code>
+autocast for every size. Preprocessing and output processing are forced
+to run outside autocast.</td>
+<td>Half-precision noise on small tables where <code>tabicl</code> would
+use <code>float32</code></td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/base/icl.py#L189-L222"><code>base/icl.py:189-222</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention_backend.py#L73-L123"><code>attention_backend.py:73-123</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/examples/tabular/quickstart.py#L21"><code>quickstart.py:21</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/base.py#L68-L144"><code>base.py:68-144</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/attention.py#L109-L126"><code>attention.py:109-126</code></a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>RoPE in the autocast dtype.</strong> <code>tabicl</code>
+disables autocast around the rotation. <code>sdm</code> casts the sine
+and cosine tables to the activation dtype and rotates there.</td>
+<td>Half-precision rounding in the row blocks under AMP</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/rope.py#L93-L111"><code>rope.py:93-111</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/rope.py#L56-L57"><code>rope.py:56-57</code></a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>FP8 KV cache (opt-in).</strong>
+<code>fit(..., kv_cache_dtype="fp8_per_head")</code> stores keys and
+values as E4M3 with one <code>float32</code> scale per head, a quarter
+of the <code>float32</code> size. The default attention backend
+dequantizes before attention. A Triton kernel that multiplies directly
+in FP8 exists (<code>FP8AttentionBackend</code>) but no model selects
+it; only tests swap it in.</td>
+<td>Lossy by design; off by default</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/cache.py#L58-L189"><code>cache.py:58-189</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention.py#L461-L475"><code>attention.py:461-475</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/attention_backend.py#L174-L273"><code>attention_backend.py:174-273</code></a></td>
+<td>Not present</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Hierarchical classification in log space.</strong> Not a
+speed change. <code>tabicl</code> multiplies node probabilities and
+returns <code>T * log(p + 1e-6)</code>. <code>sdm</code> adds
+log-probabilities and returns <code>T * log p</code> without the floor.
+Classes with probability near or below <code>1e-6</code> get different
+logits before ensemble averaging.</td>
+<td>Affects only tasks with more than 10 classes, mostly the
+low-probability tail</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/icl.py#L141-L207"><code>tabiclv2/icl.py:141-207</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/icl.py#L359-L391"><code>tabiclv2/icl.py:359-391</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L338-L411"><code>learning.py:338-411</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L486"><code>learning.py:486</code></a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Regression post-processing.</strong> <code>tabicl</code>
+converts the 999 raw quantiles to a distribution object
+(<code>QuantileToDistribution</code>) and averages the requested
+statistic over estimators. <code>sdm</code> sorts the quantiles,
+averages them over estimators and returns them.</td>
+<td>The returned object differs; a mean computed from it can differ
+slightly</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/recipe.py#L41-L45"><code>tabiclv2/recipe.py:41-45</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/quantile_dist.py#L1478"><code>quantile_dist.py:1478</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/regressor.py#L756"><code>regressor.py:756</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="1c-architectural-changes">1c. Architectural changes</h3>
+<p>None in the network. The port loads
+<code>tabicl-classifier-v2-20260212.ckpt</code> and
+<code>tabicl-regressor-v2-20260212.ckpt</code> unchanged <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/model.py#L180-L201"><code>tabiclv2/model.py:180-201</code></a>
+and keeps:</p>
+<ul>
+<li>feature grouping with shifts 1, 2, 4 <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L114-L118"><code>tabiclv2/row_embedding.py:114-118</code></a>
+(<code>tabicl</code>: <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L236"><code>embedding.py:236</code></a>),</li>
+<li>3 column blocks with 128 inducing points, 3 row blocks, 12 ICL
+blocks, 8 heads, width 128 and 512 <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/model.py#L258-L298"><code>tabiclv2/model.py:258-298</code></a>,</li>
+<li>pre-norm LayerNorm shared between query and key/value <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/block.py#L30-L45"><code>tabiclv2/block.py:30-45</code></a>,</li>
+<li>element-wise QASSMax in the inducing block and the ICL blocks only
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L49-L70"><code>tabiclv2/row_embedding.py:49-70</code></a>,</li>
+<li>non-interleaved RoPE with base 100,000 in the row blocks <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L77-L82"><code>tabiclv2/row_embedding.py:77-82</code></a>,
+which matches the v2 setting (<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/CHANGES.md#L49"><code>CHANGES.md:49</code></a>),</li>
+<li>softmax temperature 0.9 on averaged logits <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/recipe.py#L41-L45"><code>tabiclv2/recipe.py:41-45</code></a>.</li>
+</ul>
+<p><code>RowEmbedding.forward</code> accepts <code>train_mask</code> and
+<code>max_keys</code> (random subsampling of context keys in column
+attention) <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabiclv2/row_embedding.py#L172-L178"><code>tabiclv2/row_embedding.py:172-178</code></a>.
+<code>TabICLv2</code> never passes them; <code>KumoRelational</code>
+does.</p>
+<h2 id="2-kumo-tabular-small-sdmmodelskumotabular">2. Kumo Tabular small
+(<code>sdm/models/kumo/tabular</code>)</h2>
+<p>Kumo Tabular is a separately trained model, so every item in 2c
+changes predictions relative to TabICLv2, and 2a/2b are relative to how
+<code>tabicl</code> executes the comparable step.</p>
+<p>Configuration <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/model.py#L24-L64"><code>tabular/model.py:24-64</code></a>
+against the TabICLv2 defaults <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/tabicl.py#L153-L201"><code>tabicl.py:153-201</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TabICLv2</th>
+<th>Kumo small</th>
+<th>Kumo medium</th>
+<th>Kumo large</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell width</td>
+<td>128</td>
+<td>128</td>
+<td>256</td>
+<td>256</td>
+</tr>
+<tr>
+<td>Column and row blocks</td>
+<td>3 + 3, sequential</td>
+<td>4 + 4, interleaved</td>
+<td>6 + 6, interleaved</td>
+<td>6 + 6, interleaved</td>
+</tr>
+<tr>
+<td>Heads in column and row blocks (head width)</td>
+<td>8 (16)</td>
+<td>4 (32)</td>
+<td>4 (64)</td>
+<td>4 (64)</td>
+</tr>
+<tr>
+<td>Inducing points</td>
+<td>128</td>
+<td>128</td>
+<td>256</td>
+<td>256</td>
+</tr>
+<tr>
+<td>Feature group size</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Fourier frequencies per group member</td>
+<td>none</td>
+<td>32</td>
+<td>32</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Readout tokens</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Row vector to ICL width</td>
+<td>512, direct</td>
+<td>512, direct</td>
+<td>1024 to 512, linear projection</td>
+<td>1024, direct</td>
+</tr>
+<tr>
+<td>ICL blocks, heads</td>
+<td>12, 8</td>
+<td>12, 8</td>
+<td>24, 8</td>
+<td>24, 16</td>
+</tr>
+<tr>
+<td>KV heads used by query rows in ICL</td>
+<td>all</td>
+<td>all</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>27.55M to 28.54M</td>
+<td>27.46M</td>
+<td>not stated per size</td>
+<td>up to 215.68M</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2a-performance-only-predictions-unchanged">2a. Performance only,
+predictions unchanged</h3>
+<p>Kumo Tabular uses the shared <code>sdm</code> infrastructure, so
+items 3, 4, 8, 9 and 10 of section 1a apply unchanged (query-only last
+ICL layer <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/icl.py#L92-L128"><code>tabular/icl.py:92-128</code></a>,
+in-place buffer <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/row_embedding.py#L130-L156"><code>tabular/row_embedding.py:130-156</code></a>,
+analytic chunk sizing <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/block.py#L77-L85"><code>tabular/block.py:77-85</code></a>,
+offloaded KV cache). Items specific to this model:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Change</th>
+<th><code>sdm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Readout tokens never enter column attention.</strong> Column
+blocks run on slots <code>K:</code> of the buffer and row blocks on the
+whole buffer. This is the same saving as 1a item 1, repeated in each of
+the four stages.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/row_embedding.py#L170-L231"><code>tabular/row_embedding.py:170-231</code></a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Row-chunked cell embedding.</strong> The Fourier features
+are computed for a bounded number of rows at a time and projected
+straight into the output buffer, with <code>sin</code> and
+<code>cos</code> written into views of one workspace.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabfm/cell_embedding.py#L136-L188"><code>tabfm/cell_embedding.py:136-188</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabfm/cell_embedding.py#L190-L250"><code>tabfm/cell_embedding.py:190-250</code></a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Imputation means cached at fit.</strong> The per-column
+context means used for missing values are stored in the cache, so
+predict does not need the context rows.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/cell_embedding.py#L51-L69"><code>tabular/cell_embedding.py:51-69</code></a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Compiled predict with dynamic row counts.</strong>
+<code>compile_predict</code> marks the row dimension of the query and of
+the cached tensors as dynamic, so one graph serves any query and context
+size. Cache copies are compiled as nested regions so each layer's full
+KV tensors are freed.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/base/compile.py#L21-L86"><code>compile.py:21-86</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/model.py#L179-L196"><code>tabular/model.py:179-196</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/icl.py#L168-L175"><code>tabular/icl.py:168-175</code></a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Memory-based batch size helpers.</strong>
+<code>estimate_fit_batch_size</code> and
+<code>estimate_predict_batch_size</code> compute how many estimators or
+query rows fit a byte budget.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/batching.py#L15-L139"><code>batching.py:15-139</code></a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Many-class tasks batched.</strong> ECOC sub-tasks run as one
+leading batch dimension, and the codebook and per-task KV caches are
+stored for predict.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/base/ecoc.py#L45-L141"><code>ecoc.py:45-141</code></a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Padded training batches.</strong> <code>forward_train</code>
+takes per-table <code>num_columns</code> and <code>train_size</code> and
+masks with key lengths, so tables of different shape train in one batch.
+The training script can switch attention to FlashAttention-3. Inference
+is unaffected.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/model.py#L365-L382"><code>tabular/model.py:365-382</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/train/kumo/tabular/train.py#L248-L260"><code>train.py:248-260</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2b-performance-changes-that-can-change-predictions">2b.
+Performance changes that can change predictions</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Change</th>
+<th>Expected size of effect</th>
+<th><code>sdm</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Fused RoPE + RMSNorm + cast kernel.</strong> Under CUDA
+autocast without gradients, <code>RMSNorm</code> dispatches to a Triton
+kernel that rotates, normalizes and casts to the autocast dtype in one
+pass. Stock autocast runs RMSNorm in <code>float32</code>; the kernel
+docstring states that the rotation rounds in the input dtype. The eager
+fallback is used on CPU, with gradients, or for unsupported widths, so
+results can differ between those paths.</td>
+<td>Half-precision rounding in every attention layer's query and
+key</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/rms_norm.py#L14-L59"><code>rms_norm.py:14-59</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/_kernels/rms_norm_cast.py#L27-L96"><code>rms_norm_cast.py:27-96</code></a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>FP8 KV cache (opt-in).</strong> Same mechanism as 1b item 5.
+The model's own test attaches <code>FP8AttentionBackend</code> to the
+ICL layers by hand; it is not the default.</td>
+<td>Lossy by design; off by default</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/cache.py#L179-L189"><code>cache.py:179-189</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/test/models/kumo/tabular/test_model.py#L321-L334"><code>test_model.py:321-334</code></a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Half-precision by convention.</strong> As in 1b item 3, the
+caller sets autocast, and the examples use <code>float16</code> at every
+size. The batch-size helpers assume <code>float16</code>.</td>
+<td>Half-precision noise</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/batching.py#L15-L24"><code>batching.py:15-24</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2c-architectural-changes">2c. Architectural changes</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Change</th>
+<th>Kumo Tabular</th>
+<th>TabICLv2 in <code>tabicl</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Fourier cell embedding with type-specific weights.</strong>
+Each of the 3 grouped values is multiplied by 32 learned frequencies,
+mapped through <code>sin</code> and <code>cos</code>, projected with a
+linear layer and summed over the group. Numerical and categorical
+columns use separate frequencies and projections, selected by a
+per-column <code>categorical_mask</code>. TabICLv2 uses one
+<code>Linear(3, 128)</code> for all columns.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabfm/cell_embedding.py#L45-L53"><code>tabfm/cell_embedding.py:45-53</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabfm/cell_embedding.py#L101-L131"><code>tabfm/cell_embedding.py:101-131</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L153"><code>embedding.py:153</code></a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Feature grouping includes the column itself.</strong> Shifts
+are <code>2**i - 1</code> (0, 1, 3) instead of <code>2**i</code> (1, 2,
+4).</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/tabfm/cell_embedding.py#L74-L82"><code>tabfm/cell_embedding.py:74-82</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L236"><code>embedding.py:236</code></a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Native missing values.</strong> NaN cells are replaced by
+the context mean inside the model, and a bias-free linear layer on the
+missingness indicators of the group is added to the embedding. TabICLv2
+imputes in preprocessing and the model never sees which cells were
+missing.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/cell_embedding.py#L32-L38"><code>tabular/cell_embedding.py:32-38</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/cell_embedding.py#L51-L93"><code>tabular/cell_embedding.py:51-93</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/preprocessing.py#L58"><code>preprocessing.py:58</code></a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Interleaved column and row blocks.</strong> Four stages of
+column set-attention followed by row attention, with the readout tokens
+carried from stage to stage. TabICLv2 runs three column blocks and then
+three row blocks.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/row_embedding.py#L69-L106"><code>tabular/row_embedding.py:69-106</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/row_embedding.py#L173-L231"><code>tabular/row_embedding.py:173-231</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/tabicl.py#L422-L431"><code>tabicl.py:422-431</code></a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Fewer, wider heads in the row embedding.</strong> 4 heads of
+width 32 instead of 8 of width 16.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/model.py#L25-L37"><code>tabular/model.py:25-37</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/tabicl.py#L153-L201"><code>tabicl.py:153-201</code></a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>RMSNorm instead of LayerNorm, with separate query and
+key/value norms.</strong> TabICLv2 shares one LayerNorm
+(<code>norm1</code>) between queries and keys/values.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/block.py#L55-L70"><code>tabular/block.py:55-70</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L289"><code>layers.py:289</code></a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>QK-norm.</strong> Projected queries and keys are
+RMS-normalized per head (no learned scale, <code>eps=1e-6</code>) after
+RoPE, so attention logits depend on direction and the learned scale
+only.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/block.py#L15-L53"><code>tabular/block.py:15-53</code></a></td>
+<td>Not present</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Simpler length scaling, also in the row blocks.</strong>
+<code>LogScale</code> multiplies the query by a learned per-head factor
+times <code>log n</code> in the inducing block and the ICL blocks.
+<code>GatedLogScale</code> adds the query-dependent
+<code>1 + tanh(MLP(q))</code> gate in the row blocks. TabICLv2 uses
+element-wise QASSMax (an MLP of <code>log n</code> per head channel,
+plus the gate) in the inducing and ICL blocks, and no scaling in the row
+blocks.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/nn/scaling.py#L133-L240"><code>scaling.py:133-240</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/row_embedding.py#L73-L104"><code>tabular/row_embedding.py:73-104</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/icl.py#L40-L51"><code>tabular/icl.py:40-51</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/ssmax.py#L120"><code>ssmax.py:120</code></a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Bias-free target projection for regression.</strong></td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/row_embedding.py#L54"><code>tabular/row_embedding.py:54</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/icl.py#L38"><code>tabular/icl.py:38</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L113"><code>learning.py:113</code></a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>ECOC for more than 10 classes.</strong> Random codebooks in
+which each sub-task separates 9 classes and merges the rest;
+log-probabilities are averaged over the sub-tasks where a class is
+separate. TabICLv2 uses mixed-radix label digits in the column stage and
+a class hierarchy in the ICL stage.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/base/ecoc.py#L28-L199"><code>ecoc.py:28-199</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/model.py#L275-L284"><code>tabular/model.py:275-284</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L246"><code>embedding.py:246</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L338"><code>learning.py:338</code></a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Different default recipe.</strong> Preprocessing in
+<code>float64</code>; four feature transforms in rotation (identity,
+Yeo-Johnson, robust scale with saturating clip at ±3, rank-Gaussian)
+instead of two; random sign flips of features and of the regression
+target; count features for categoricals with at least 50 categories; at
+most 500 columns per estimator; no softmax temperature; a 20% trimmed
+mean over estimators for regression.</td>
+<td><a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/recipe.py#L9-L71"><code>tabular/recipe.py:9-71</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/classifier.py#L284-L293"><code>classifier.py:284-293</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>The ICL stage of the small model otherwise matches TabICLv2: 12
+pre-norm blocks of width 512 with 8 heads, a GELU feed-forward of twice
+the width, query rows attending to context rows only, and the same
+two-layer head <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/icl.py#L17-L59"><code>tabular/icl.py:17-59</code></a>.</p>
+<h3 id="what-changes-between-small-medium-and-large">What changes
+between small, medium and large</h3>
+<p>Medium and large are mostly scaled up (see the configuration table),
+but two things are not pure scaling:</p>
+<ol type="1">
+<li><strong>Query rows use only 2 key/value heads in the ICL stage
+(medium and large).</strong> With
+<code>num_icl_key_value_heads_for_query=2</code>, each ICL layer runs
+twice: context rows attend to the context with all heads, then query
+rows attend with all query heads grouped onto the first 2 key/value
+heads (grouped-query attention). The KV cache keeps only those 2 heads,
+so it is 4 times smaller for medium and 8 times smaller for large. The
+small model sets this to <code>None</code> and uses standard attention.
+This is trained behaviour (<code>forward_train</code> applies the same
+split), so it is an architectural difference, not only a cache
+optimization. <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/model.py#L36"><code>tabular/model.py:36</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/icl.py#L115-L120"><code>tabular/icl.py:115-120</code></a>,
+<a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/icl.py#L130-L164"><code>tabular/icl.py:130-164</code></a></li>
+<li><strong>Medium has a projection between the stages.</strong> Four
+256-wide readout tokens give a 1024-wide row vector, which a linear
+layer reduces to the 512-wide ICL stage. Small (4 x 128 = 512) and large
+(4 x 256 = 1024) feed the concatenated tokens in directly. <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/model.py#L335-L342"><code>tabular/model.py:335-342</code></a></li>
+</ol>
+<p>The default model is <code>size="large"</code> <a
+href="https://github.com/NVIDIA/structured-data-models/blob/9eb03956c861bf1468a3fe209fa6e49259ab7cbc/sdm/models/kumo/tabular/model.py#L145"><code>tabular/model.py:145</code></a>.</p>
+<h2 id="open-points">Open points</h2>
+<ul>
+<li>The classification into (a) and (b) should be checked by running
+both implementations on the same preprocessed tensors. Feeding
+<code>tabicl</code>'s preprocessed ensemble into <code>_TabICLv2</code>
+directly would separate network parity from preprocessing drift.</li>
+<li>1a item 1 depends on the label embedding making the reserved columns
+differ from the skip value. This follows from the code path but was not
+confirmed with a debugger.</li>
+<li>No timing was done, so the relative weight of the items in 1a is
+unknown.</li>
+</ul>
+</body>
+</html>
