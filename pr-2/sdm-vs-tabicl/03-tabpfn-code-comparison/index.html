@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>TabPFN vs. `soda-inria/tabicl`: code comparison</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root { color-scheme: light dark; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --paper: #ffffff; --code: #f6f8fa; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6edf3; --muted: #9198a1; --line: #3d444d; --paper: #0d1117; --code: #151b23; --accent: #4493f8; }
+  }
+  html { background: var(--paper); }
+  body { max-width: 920px; margin: 0 auto; padding: 1rem 1.25rem 3rem; color: var(--ink); background: var(--paper);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); }
+  .journal-nav { padding: 0.5rem 0 0.75rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+  h1, h2, h3 { line-height: 1.25; }
+  table { border-collapse: collapse; display: block; overflow-x: auto; font-variant-numeric: tabular-nums; }
+  th, td { border: 1px solid var(--line); padding: 0.3rem 0.65rem; }
+  th { background: var(--code); }
+  code, pre { font: 0.9em/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); }
+  code { padding: 0.1em 0.3em; border-radius: 4px; }
+  pre { padding: 0.8rem 1rem; overflow-x: auto; border-radius: 6px; }
+  pre code { padding: 0; background: none; }
+  img { max-width: 100%; height: auto; }
+  blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+  math[display="block"] { overflow-x: auto; }
+  </style>
+</head>
+<body>
+<header class="journal-nav"><a href="../index.html">&larr; NVIDIA structured-data-models and TabPFN vs. tabicl</a></header>
+<h1 id="tabpfn-vs-soda-inriatabicl-code-comparison">TabPFN vs.
+<code>soda-inria/tabicl</code>: code comparison</h1>
+<p>This report applies the structure of the <a
+href="../01-code-comparison/index.html">first code comparison</a> to <a
+href="https://github.com/PriorLabs/TabPFN">PriorLabs/TabPFN</a>: how its
+default model differs from the reference TabICLv2 implementation in <a
+href="https://github.com/soda-inria/tabicl">soda-inria/tabicl</a>,
+sorted into</p>
+<ul>
+<li><strong>(a)</strong> execution techniques that do not change what
+the model computes,</li>
+<li><strong>(b)</strong> execution choices that can change
+predictions,</li>
+<li><strong>(c)</strong> architectural differences.</li>
+</ul>
+<h2 id="method-and-limits">Method and limits</h2>
+<ul>
+<li>Commits read: TabPFN at <a
+href="https://github.com/PriorLabs/TabPFN/tree/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33"><code>45e2cdc</code></a>
+(2026-12-01, package version 10.3.0), <code>tabicl</code> at <a
+href="https://github.com/soda-inria/tabicl/tree/f8bfc761d736ab2cd4cc20334454a443bdcf2c07"><code>f8bfc76</code></a>
+(2026-11-26). All links are permalinks.</li>
+<li>The subject is <code>tabpfn_v3_5.py</code>, the architecture of
+TabPFN-3.5, which the README names as the default model. Earlier
+architectures in the repository (v2, v2.5, v2.6, v3) and the separate
+TabPFN-3.5-Fast checkpoint are not covered.</li>
+<li><strong>Static code reading only. TabPFN was not run.</strong> Its
+weights need a licence acceptance and a <code>TABPFN_TOKEN</code>, which
+this session does not have, and I did not download them without it.</li>
+<li><strong>Default preprocessing and ensemble settings of TabPFN-3.5
+are not in the code.</strong> From v2.5 on, the inference configuration
+(feature transforms, number of estimators, softmax temperature) is
+stored in the checkpoint <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/inference_config.py#L517-L540"><code>inference_config.py:517-540</code></a>.
+Statements about preprocessing below describe what the code supports,
+not what TabPFN-3.5 uses.</li>
+<li>TabPFN-3.5 is a separately trained model, so there is no shared
+checkpoint and no parity to test, unlike NVIDIA's TabICLv2 port. Groups
+(a) and (b) compare how each code base executes the comparable
+step.</li>
+<li>Head sizes (<code>max_num_classes</code>, <code>num_buckets</code>)
+also come from the checkpoint, so parameter counts are estimated from
+layer shapes.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>TabPFN-3.5 uses the TabICLv2 layout.</strong> It has the
+same three stages (per-column induced set attention, per-row attention
+with CLS tokens and RoPE, row-wise in-context learning), the same
+feature grouping, the same column and row stage sizes, and the same
+query-aware softmax scaling. The TabPFN v3 architecture file in the
+repository uses induced set attention too; v2, v2.5 and v2.6 do
+not.</li>
+<li><strong>The architectural differences are concentrated in four
+places</strong>: the cell embedding, normalization, a much larger ICL
+stage, and the output heads.</li>
+<li><strong>The largest execution difference is memory
+handling.</strong> TabPFN never materializes the full rows x columns x
+width tensor: it computes the inducing-point states from the training
+rows once and then pushes rows through the column and row stages in
+chunks. <code>tabicl</code> materializes that tensor and offloads it to
+CPU or disk when needed.</li>
+<li><strong>TabPFN quantizes its key/value cache to int8 by
+default</strong> when the cache is used. <code>tabicl</code> keeps it in
+floating point.</li>
+<li><strong>TabPFN-3.5 and NVIDIA's Kumo Tabular large made many of the
+same changes to TabICLv2</strong>; see the last section.</li>
+</ul>
+<h2 id="module-mapping">Module mapping</h2>
+<table>
+<thead>
+<tr>
+<th><code>tabicl</code></th>
+<th>TabPFN-3.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ColEmbedding</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L208"><code>embedding.py:208</code></a></td>
+<td><code>FourierPlusMetadataFeatureGroupEmbedder</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L840"><code>tabpfn_v3_5.py:840</code></a>
+and <code>FeatureDistributionEmbedder</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1761"><code>tabpfn_v3_5.py:1761</code></a></td>
+</tr>
+<tr>
+<td><code>InducedSelfAttentionBlock</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L528"><code>layers.py:528</code></a></td>
+<td><code>InducedSelfAttentionBlock</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1639"><code>tabpfn_v3_5.py:1639</code></a></td>
+</tr>
+<tr>
+<td><code>RowInteraction</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/interaction.py#L248"><code>interaction.py:248</code></a></td>
+<td><code>ColumnAggregator</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1848"><code>tabpfn_v3_5.py:1848</code></a></td>
+</tr>
+<tr>
+<td><code>ICLearning</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L241"><code>learning.py:241</code></a></td>
+<td><code>ICLTransformerBlock</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1526"><code>tabpfn_v3_5.py:1526</code></a>
+and <code>MultiTaskHeads</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1983"><code>tabpfn_v3_5.py:1983</code></a></td>
+</tr>
+<tr>
+<td><code>QASSMaxMLP</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/ssmax.py#L120"><code>ssmax.py:120</code></a></td>
+<td><code>SoftmaxScalingMLP</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L942"><code>tabpfn_v3_5.py:942</code></a></td>
+</tr>
+<tr>
+<td><code>InferenceManager</code> <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L598"><code>inference.py:598</code></a></td>
+<td><code>_stages_0_to_2</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2769"><code>tabpfn_v3_5.py:2769</code></a>,
+<code>chunked_evaluate_maybe_inplace</code> <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/chunked_evaluate.py#L18"><code>chunked_evaluate.py:18</code></a>,
+inference engines <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/inference.py#L411"><code>inference.py:411</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-execution-techniques-that-do-not-change-the-computation">a.
+Execution techniques that do not change the computation</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>TabPFN</th>
+<th><code>tabicl</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Row-chunked column and row stages.</strong> The output of an
+induced set-attention block for one row depends on the other rows only
+through the inducing-point states, which are computed from the training
+rows. TabPFN computes those states first, four columns at a time, and
+then runs rows through the embedding, the second half of each column
+block and the whole row stage in chunks of about 1.5 million cells. The
+rows x columns x width tensor never exists in full. <code>tabicl</code>
+batches over columns in the column stage and over rows in the row stage,
+so the full tensor exists between the two and is offloaded to pinned CPU
+memory or disk when it does not fit.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2673"><code>tabpfn_v3_5.py:2673</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2769"><code>tabpfn_v3_5.py:2769</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2965"><code>tabpfn_v3_5.py:2965</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L186"><code>tabpfn_v3_5.py:186</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L1356"><code>inference.py:1356</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L293"><code>inference.py:293</code></a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Last column block skipped for training rows when
+chunking.</strong> The inducing states of the last block do not need the
+training rows' output of that block, so it is not computed in the first
+pass.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2958"><code>tabpfn_v3_5.py:2958</code></a></td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>CLS tokens are concatenated after the column stage.</strong>
+No dummy columns run through column attention. <code>tabicl</code> runs
+four reserved columns through it (measured in the <a
+href="../02-parity-check/index.html">parity check</a>).</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1916"><code>tabpfn_v3_5.py:1916</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L469"><code>embedding.py:469</code></a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Cache holds inducing states, not projections.</strong> For
+the column stage, TabPFN caches each block's inducing-point states plus
+the fitted scaler and rank context. <code>tabicl</code> caches the key
+and value projections of the second attention. For the ICL stage both
+cache per-layer keys and values. TabPFN also caches the projected
+decoder keys.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L263-L296"><code>tabpfn_v3_5.py:263-296</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L736"><code>layers.py:736</code></a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>In-place residual updates.</strong> With memory saving on,
+attention and MLP outputs are added into the input tensor chunk by
+chunk. A heuristic turns this on above a cell count scaled by free GPU
+memory, because it is also faster there.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/chunked_evaluate.py#L18-L74"><code>chunked_evaluate.py:18-74</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/memory.py#L15-L82"><code>memory.py:15-82</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L471-L472"><code>layers.py:471-472</code></a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Out-of-memory handling by halving.</strong> Row and column
+chunk sizes are halved and the stage retried. <code>tabicl</code>
+estimates batch sizes from fitted memory coefficients and also
+retries.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2910"><code>tabpfn_v3_5.py:2910</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L46"><code>inference.py:46</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/inference.py#L1424"><code>inference.py:1424</code></a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Hardened attention call.</strong> Batches above the CUDA
+grid limit of 65,536 are split, the FlashAttention backward index limit
+is respected, and a math fallback is kept for GPUs without a fast
+kernel. Grouped-query attention uses the native path where supported and
+repeats keys otherwise.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/scaled_dot_product_attention.py#L155-L241"><code>scaled_dot_product_attention.py:155-241</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/attention.py#L49-L130"><code>attention.py:49-130</code></a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Pluggable attention backends.</strong> A registry picks a
+kernel per call from its shapes: FlashAttention-3, FlashAttention-4 and
+an MLX backend ship in the tree. <code>tabicl</code> has a
+FlashAttention-3 switch only.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/attention_backends.py#L78-L134"><code>attention_backends.py:78-134</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/fa3_backend.py#L108"><code>fa3_backend.py:108</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/fa4_backend.py#L290"><code>fa4_backend.py:290</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/attention.py#L109-L126"><code>attention.py:109-126</code></a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Optional <code>torch.compile</code> of block
+regions</strong> with all leading dimensions marked dynamic.
+<code>tabicl</code> has no compile support.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/compile_utils.py#L30"><code>compile_utils.py:30</code></a></td>
+<td>Not present</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Estimators batched by a budget and spread over
+devices.</strong> One forward pass carries as many ensemble members as
+fit a budget of 32,768 rows and 768 million cells, and members are
+dispatched across GPUs. <code>tabicl</code> uses a fixed batch of
+8.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/interface.py#L178-L195"><code>interface.py:178-195</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/inference.py#L1171"><code>inference.py:1171</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/classifier.py#L292"><code>classifier.py:292</code></a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Row-chunked Fourier expansion</strong> in the cell embedder
+(2048 rows at a time).</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L892-L913"><code>tabpfn_v3_5.py:892-913</code></a></td>
+<td>Not applicable</td>
+</tr>
+</tbody>
+</table>
+<p>Where TabPFN does not go further than <code>tabicl</code>: the ICL
+stage updates training and test rows in every layer and slices the test
+rows afterwards <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2396-L2430"><code>tabpfn_v3_5.py:2396-2430</code></a>.
+Classification needs the final training-row embeddings as decoder keys,
+so only regression could skip them in the last layer. Both code bases
+restrict the last row block to the CLS tokens <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1951"><code>tabpfn_v3_5.py:1951</code></a>.</p>
+<h2 id="b-execution-choices-that-can-change-predictions">b. Execution
+choices that can change predictions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Choice</th>
+<th>Expected effect</th>
+<th>TabPFN</th>
+<th><code>tabicl</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Mixed precision whenever the device supports it.</strong>
+<code>inference_precision="auto"</code> turns on <code>float16</code>
+autocast on GPUs at any table size, and <code>bfloat16</code> on CPUs
+with native support. <code>tabicl</code> keeps <code>float32</code> for
+small tables.</td>
+<td>Half-precision noise on small tables</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/base.py#L331-L372"><code>base.py:331-372</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/utils.py#L268"><code>utils.py:268</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/base.py#L68-L144"><code>base.py:68-144</code></a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Precision-sensitive steps are kept in
+<code>float32</code>.</strong> RMSNorm widens <code>float16</code>
+inputs, RoPE rotates in <code>float32</code>, the Fourier phases are
+computed in at least <code>float32</code>, and the metadata projection
+runs outside autocast. <code>tabicl</code> protects RoPE only.</td>
+<td>Reduces the noise from item 1</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L560-L583"><code>tabpfn_v3_5.py:560-583</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L485-L524"><code>tabpfn_v3_5.py:485-524</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L831-L837"><code>tabpfn_v3_5.py:831-837</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L935"><code>tabpfn_v3_5.py:935</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/rope.py#L56-L57"><code>rope.py:56-57</code></a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>int8 key/value cache by default.</strong> With
+<code>fit_mode="fit_with_cache"</code>, the ICL keys and values are
+stored as int8 with one scale per tensor or batch element unless another
+precision is requested. <code>"fp8"</code>, <code>"adaptive"</code> and
+<code>"auto"</code> (unquantized) are the alternatives. The scales are
+folded into the query and the output, so no dequantized copy is made.
+The default <code>fit_mode</code> does not build a cache.</td>
+<td>Lossy; size of the effect not measured</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/inference.py#L1138-L1168"><code>inference.py:1138-1168</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/kv_cache.py#L51-L84"><code>kv_cache.py:51-84</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/scaled_dot_product_attention.py#L78-L108"><code>scaled_dot_product_attention.py:78-108</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/kv_cache.py#L20"><code>kv_cache.py:20</code></a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Bucketed rank feature.</strong> The per-cell rank is
+computed against at most 8192 bucket edges per column, so the cache does
+not grow with the table. Columns with more distinct values get
+interpolated ranks.</td>
+<td>Approximation on tall tables only</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L168"><code>tabpfn_v3_5.py:168</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L3095"><code>tabpfn_v3_5.py:3095</code></a></td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Kernel selection by shape.</strong> FlashAttention-3 takes
+calls with at least 10,000 rows on eligible GPUs. <code>tabicl</code>
+uses the same threshold of about 10,000 rows but decides once per
+fit.</td>
+<td>Kernel-level rounding</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/shared/fa3_backend.py#L123-L136"><code>fa3_backend.py:123-136</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/base.py#L68-L144"><code>base.py:68-144</code></a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Optional GPU preprocessing in <code>float32</code>.</strong>
+Off by default. The docstring states that columns whose spread is small
+against their magnitude keep fewer distinct values than on the
+<code>float64</code> CPU path.</td>
+<td>Only if enabled</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/inference_config.py#L306-L320"><code>inference_config.py:306-320</code></a></td>
+<td>Not present</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong><code>bfloat16</code> weights for the ICL stage.</strong>
+<code>enable_icl_bf16</code> converts the ICL blocks; nothing in the
+package calls it.</td>
+<td>Only if called</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2236-L2242"><code>tabpfn_v3_5.py:2236-2242</code></a></td>
+<td>Not present</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-architectural-differences">c. Architectural differences</h2>
+<p>Configuration of TabPFN-3.5 <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L86-L209"><code>tabpfn_v3_5.py:86-209</code></a>
+against TabICLv2 <a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/tabicl.py#L153-L201"><code>tabicl.py:153-201</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TabICLv2</th>
+<th>TabPFN-3.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell width</td>
+<td>128</td>
+<td>128</td>
+</tr>
+<tr>
+<td>Column blocks, heads, inducing points</td>
+<td>3, 8, 128</td>
+<td>3, 8, 128</td>
+</tr>
+<tr>
+<td>Row blocks, heads</td>
+<td>3, 8</td>
+<td>3, 8</td>
+</tr>
+<tr>
+<td>Feature group size and shifts</td>
+<td>3; shifts 1, 2, 4</td>
+<td>3; shifts 1, 2, 4</td>
+</tr>
+<tr>
+<td>RoPE in row blocks</td>
+<td>non-interleaved, base 100,000</td>
+<td>non-interleaved, base 100,000</td>
+</tr>
+<tr>
+<td>CLS tokens</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>ICL width</td>
+<td>512</td>
+<td>1024</td>
+</tr>
+<tr>
+<td>ICL blocks, heads</td>
+<td>12, 8</td>
+<td>24, 16</td>
+</tr>
+<tr>
+<td>KV heads used by test rows in ICL</td>
+<td>all</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Feed-forward factor</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Checkpoints</td>
+<td>one per task</td>
+<td>one for both tasks</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>27.55M (classifier), 28.54M (regressor), measured</td>
+<td>roughly 200M, estimated from the 24 ICL blocks of width 1024</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Difference</th>
+<th>TabPFN-3.5</th>
+<th>TabICLv2 in <code>tabicl</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Cell embedding.</strong> Each grouped value is expanded with
+32 learned Fourier frequencies, summed over the group and projected. A
+second projection takes the raw grouped values, their missing-value
+indicators and Fourier features of each cell's rank within its column.
+The sum goes through a LayerNorm. TabICLv2 uses one
+<code>Linear(3, 128)</code>.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L802-L837"><code>tabpfn_v3_5.py:802-837</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L840-L940"><code>tabpfn_v3_5.py:840-940</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/embedding.py#L153"><code>embedding.py:153</code></a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Preprocessing inside the model.</strong> The forward pass
+imputes non-finite cells with the training mean, standardizes with
+training statistics, encodes NaN, +inf and -inf as indicator values, and
+computes the in-context rank of every cell. In <code>tabicl</code>
+imputation and scaling happen in the sklearn pipeline and the network
+never sees which cells were missing.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2572-L2624"><code>tabpfn_v3_5.py:2572-2624</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L3283"><code>tabpfn_v3_5.py:3283</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L3218"><code>tabpfn_v3_5.py:3218</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_sklearn/preprocessing.py#L646"><code>preprocessing.py:646</code></a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>RMSNorm with separate query and key/value norms.</strong>
+TabICLv2 shares one LayerNorm between queries and keys/values.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2111"><code>tabpfn_v3_5.py:2111</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1398-L1400"><code>tabpfn_v3_5.py:1398-1400</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L289"><code>layers.py:289</code></a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>QK-norm.</strong> Projected queries and keys are
+RMS-normalized per head, after RoPE in the row blocks.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1096-L1110"><code>tabpfn_v3_5.py:1096-1110</code></a></td>
+<td>Not present</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>No biases</strong> in attention projections and feed-forward
+layers.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1080"><code>tabpfn_v3_5.py:1080</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L782-L799"><code>tabpfn_v3_5.py:782-799</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/layers.py#L185"><code>layers.py:185</code></a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Twice as many CLS tokens and a four times larger ICL
+stage.</strong> 8 tokens give a 1024-wide row vector; the ICL stage has
+24 blocks and 16 heads.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L120-L130"><code>tabpfn_v3_5.py:120-130</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/tabicl.py#L178-L182"><code>tabicl.py:178-182</code></a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Test rows attend through one key/value head.</strong>
+Training rows use all 16 heads; test rows share the first key/value head
+across their 16 query heads. The cache stores only that head, so it is
+16 times smaller.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L137"><code>tabpfn_v3_5.py:137</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1310-L1331"><code>tabpfn_v3_5.py:1310-1331</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1346-L1353"><code>tabpfn_v3_5.py:1346-1353</code></a></td>
+<td>Not present</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Target encoders with LayerNorm.</strong> Orthogonally
+initialized class embeddings or a linear layer, each followed by a
+LayerNorm, in the column stage and the ICL stage.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L749"><code>tabpfn_v3_5.py:749</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2136"><code>tabpfn_v3_5.py:2136</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2176"><code>tabpfn_v3_5.py:2176</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L111"><code>learning.py:111</code></a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Retrieval head for classification.</strong> Test rows attend
+to training rows with one-hot labels as values (6 heads of width 64);
+the head-averaged attention mass per class is the probability, floored
+and logged. Any class count up to the checkpoint's maximum is handled in
+one pass by attending in groups of 64 classes. TabICLv2 uses an MLP to
+10 logits, plus mixed-radix label digits and a class hierarchy above 10
+classes.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L593-L746"><code>tabpfn_v3_5.py:593-746</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L115"><code>learning.py:115</code></a>,
+<a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L338"><code>learning.py:338</code></a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Bucketed regression head.</strong> A linear layer outputs
+logits over buckets with fixed spline-shaped borders. TabICLv2 predicts
+999 quantiles.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L2045-L2060"><code>tabpfn_v3_5.py:2045-2060</code></a>,
+<a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L3306"><code>tabpfn_v3_5.py:3306</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/tabicl.py#L156"><code>tabicl.py:156</code></a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>One multitask model.</strong> The task is an argument of
+<code>forward</code>; both heads share the trunk, each behind its own
+residual MLP.</td>
+<td><a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1959-L2081"><code>tabpfn_v3_5.py:1959-2081</code></a></td>
+<td><a
+href="https://github.com/soda-inria/tabicl/blob/f8bfc761d736ab2cd4cc20334454a443bdcf2c07/src/tabicl/_model/learning.py#L111-L115"><code>learning.py:111-115</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Unchanged from TabICLv2: induced set attention with the scaling MLP
+in the first attention only <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L1639-L1710"><code>tabpfn_v3_5.py:1639-1710</code></a>,
+query-aware softmax scaling with the same base and gate MLPs in the ICL
+blocks <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/architectures/tabpfn_v3_5.py#L942-L1002"><code>tabpfn_v3_5.py:942-1002</code></a>,
+and target embeddings added to training rows in both the column and the
+ICL stage.</p>
+<p>The ensemble code supports more than <code>tabicl</code>'s two
+transforms and Latin-square shuffles, for example a fingerprint feature,
+feature and sample subsampling, and outlier removal <a
+href="https://github.com/PriorLabs/TabPFN/blob/45e2cdc783a0f9ba43e9f8b493999c8f3a7ddc33/src/tabpfn/inference_config.py#L209-L450"><code>inference_config.py:209-450</code></a>.
+Which of these TabPFN-3.5 uses is set in its checkpoint and was not
+read.</p>
+<h2 id="relation-to-nvidia-kumo-tabular">Relation to NVIDIA Kumo
+Tabular</h2>
+<p>TabPFN-3.5 and Kumo Tabular large (see the <a
+href="../01-code-comparison/index.html">first report</a>) both start
+from TabICLv2 and change it in similar ways.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TabPFN-3.5</th>
+<th>Kumo Tabular large</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fourier cell embedding with 32 frequencies</td>
+<td>yes</td>
+<td>yes, with separate weights for categorical columns</td>
+</tr>
+<tr>
+<td>Missing values seen by the model</td>
+<td>indicators in the embedding</td>
+<td>indicators in the embedding</td>
+</tr>
+<tr>
+<td>Per-cell rank feature</td>
+<td>yes</td>
+<td>no (rank-Gaussian is one preprocessing option)</td>
+</tr>
+<tr>
+<td>RMSNorm and QK-norm</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>ICL stage</td>
+<td>24 blocks, width 1024, 16 heads</td>
+<td>24 blocks, width 1024, 16 heads</td>
+</tr>
+<tr>
+<td>KV heads for test rows</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Row vector</td>
+<td>8 tokens of width 128</td>
+<td>4 tokens of width 256</td>
+</tr>
+<tr>
+<td>Column and row stage</td>
+<td>3 + 3 blocks, sequential, width 128</td>
+<td>6 + 6 blocks, interleaved, width 256</td>
+</tr>
+<tr>
+<td>Softmax scaling</td>
+<td>TabICLv2's MLP form</td>
+<td>per-head <code>log n</code> factor</td>
+</tr>
+<tr>
+<td>More than 10 classes</td>
+<td>retrieval head</td>
+<td>error-correcting output codes</td>
+</tr>
+<tr>
+<td>Regression output</td>
+<td>bucket logits</td>
+<td>999 quantiles</td>
+</tr>
+<tr>
+<td>KV cache quantization</td>
+<td>int8 by default when cached, FP8 optional</td>
+<td>FP8 optional</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-points">Open points</h2>
+<ul>
+<li>Running TabPFN-3.5 needs your licence acceptance and a
+<code>TABPFN_TOKEN</code>. With it, the model could be added to the
+numerical comparison of iteration 02, and its checkpoint would give the
+default preprocessing, the head sizes and the exact parameter
+count.</li>
+<li>The effect of the int8 cache and of always-on mixed precision is not
+measured.</li>
+</ul>
+</body>
+</html>

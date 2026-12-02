@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>NVIDIA structured-data-models vs. tabicl</title>
+  <title>NVIDIA structured-data-models and TabPFN vs. tabicl</title>
   <style>
     html {
       color: #1a1a1a;
@@ -190,15 +190,18 @@
   </style>
 </head>
 <body>
-<header class="journal-nav">NVIDIA structured-data-models vs. tabicl</header>
-<h1 id="nvidia-structured-data-models-vs-tabicl">NVIDIA
-structured-data-models vs. tabicl</h1>
+<header class="journal-nav">NVIDIA structured-data-models and TabPFN vs. tabicl</header>
+<h1 id="nvidia-structured-data-models-and-tabpfn-vs-tabicl">NVIDIA
+structured-data-models and TabPFN vs. tabicl</h1>
 <p>Code analysis of how the tabular models in <a
 href="https://github.com/NVIDIA/structured-data-models">NVIDIA/structured-data-models</a>
-differ from the reference TabICLv2 implementation in <a
+and the default model in <a
+href="https://github.com/PriorLabs/TabPFN">PriorLabs/TabPFN</a> differ
+from the reference TabICLv2 implementation in <a
 href="https://github.com/soda-inria/tabicl">soda-inria/tabicl</a>.</p>
-<p>The first iteration is a reading of the source code. The second runs
-both implementations on CPU (<code>pixi run parity</code>).</p>
+<p>Iterations 01 and 03 are readings of the source code. Iteration 02
+runs the NVIDIA and <code>tabicl</code> implementations on CPU
+(<code>pixi run parity</code>).</p>
 <table>
 <thead>
 <tr>
@@ -222,6 +225,15 @@ architectural changes, with code references.</td>
 TabICLv2 port matches <code>tabicl</code> to rounding on identical
 inputs; end-to-end differences equal ensemble noise. GPU-only items
 remain untested.</td>
+</tr>
+<tr>
+<td><a href="03-tabpfn-code-comparison/index.html">03 TabPFN code
+comparison</a></td>
+<td>2026-12-02</td>
+<td>TabPFN-3.5 against <code>tabicl</code>, same structure as iteration
+01. It uses the TabICLv2 layout with a different cell embedding,
+normalization, a larger ICL stage and different heads. Not run: the
+weights need a licence token.</td>
 </tr>
 </tbody>
 </table>
